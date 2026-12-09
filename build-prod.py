@@ -81,6 +81,15 @@ if SMART_SRC.exists():
 else:
     print("  WARN Smart_Fog_Vision source not found, skipping bundle")
 
+# 3b. Bundle static demos (e.g. demos/tripgation -> dist/tripgation)
+DEMOS = ROOT / "demos"
+if DEMOS.exists():
+    for demo_dir in sorted(DEMOS.iterdir()):
+        if demo_dir.is_dir():
+            dest_demo = DIST / demo_dir.name
+            shutil.copytree(demo_dir, dest_demo)
+            print(f"  {demo_dir.name}/ -> {len(list(dest_demo.rglob('*')))} items")
+
 # 4. Add deployment configs
 ( DIST / ".nojekyll").write_text("", encoding="utf-8")
 
